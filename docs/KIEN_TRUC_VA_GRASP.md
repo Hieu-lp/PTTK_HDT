@@ -1,0 +1,8 @@
+# Từ thao tác ở quầy đến SQLite
+
+1. [Giao diện](../src/Pos/wwwroot/app.js) gửi DTO tới [host ASP.NET Core](../src/Pos/Program.cs). Cookie chỉ mang định danh đã ký; server đọc trạng thái người dùng, vai trò và phạm vi cửa hàng. Các thao tác POST kiểm CSRF.
+2. [SaleService](../src/Pos/Application/Sales.cs) là GRASP Controller cho giỏ: tạo giao dịch gắn ca, giữ đơn giá đã bán, định giá lại theo Strategy và chốt giỏ. SaleService điều phối thanh toán; nó không tự mô phỏng cổng.
+3. [PaymentService](../src/Pos/Application/PaymentService.cs) ghi yêu cầu có mã duy nhất trước khi xác minh; Payment.Create tạo kiểu tiền mặt, thẻ hoặc QR. Xác minh nằm ngoài transaction ghi. Với trạng thái chưa rõ, dùng cùng mã đã lưu, không phát lệnh thu mới.
+4. SaleService ghi kết quả thành công, chuyển trạng thái, gọi InventoryService và MemberPointService trong **một** transaction. Trigger ghi tồn/điểm từ nhật ký nguồn. SQL lỗi làm rollback toàn bộ bước hoàn tất; yêu cầu đã lập vẫn còn để tra cứu.
+5. [InvoiceAdapter và AccountingAdapter](../src/Pos/Application/Adapters.cs) cách ly mô phỏng khỏi giao diện. Một hóa đơn trên một giao dịch; gửi bản sao tới file không phát hành hóa đơn mới. Kế toán ghi gói tổng hợp vào file theo cửa hàng/ca bằng đổi tên nguyên tử.
+6. [Database và Session](../src/Pos/Data/Database.cs) là lớp truy cập dữ liệu dùng chung, không phải ORM. Connection ở chế độ ReadWrite (không tạo DB), bật FK, busy timeout; write transaction không deferred. Đối chiếu khác biệt với sơ đồ repository, domain object và gateway factory tại [báo cáo nghiệm thu](NGHIEM_THU_UC01_UC15.md#đối-chiếu-kiến-trúc-và-giới-hạn).

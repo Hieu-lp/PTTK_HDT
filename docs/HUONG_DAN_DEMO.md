@@ -1,0 +1,16 @@
+# Hướng dẫn thao tác trên DB tạm
+
+Chạy [run-demo.ps1](../scripts/run-demo.ps1) từ PowerShell như trong [README](../README.md). Không dùng DB bàn giao để diễn tập.
+
+1. **UC07 / UC01.** Đăng nhập `thungan1`. Seed đã mở ca #1 với 500.000đ tại POS-001. Dùng ca này hoặc đóng đúng quỹ rồi mở ca mới. Thử mở lần hai trên cùng máy: server từ chối.
+2. **UC02 / UC03 tiền mặt.** Chọn Bán hàng → Giao dịch mới. F2 đặt con trỏ vào mã vạch; quét nước và sữa, Enter sau mỗi mã. Sửa số lượng trong bảng; đặt 0 để bỏ dòng. Với mỗi loại một món, tạm tính 22.000đ, giảm 10%, còn 19.800đ. Chốt giỏ, F9 chọn phương thức; đưa 20.000đ. Mở biên nhận: thối 200đ. Trong mục Sản phẩm & kho kiểm tra tồn. Hủy một giỏ khác trước khi thu tiền để so sánh.
+3. **UC04 / UC03 thẻ, QR.** Tạo giỏ 3 chai nước; chọn hội viên 0900000001, đổi 10 điểm rồi chốt: còn 26.000đ. Chọn QR, kết quả chờ xác minh; tải lại trang. Quầy phải hiện chính mã cũ. Đối soát thành công: chỉ một lần thu, trừ ba chai và cộng hai điểm (chính sách demo). Thử trên đơn khác với kết quả thất bại: điểm và tồn giữ được nhả, phải chốt lại. Nếu muốn giữ điểm lần nữa sau khi đã giải phóng, hủy và lập giỏ mới theo ràng buộc sổ điểm.
+4. **UC05.** Mở biên nhận đã trả tiền, nhập người mua, chọn kết quả mô phỏng. Khi đang chờ, tra mã cũ; khi thất bại, Sale vẫn đã thanh toán. Khi phát hành, kiểm tra số và gửi bản sao: hộp nhận JSON nằm cạnh DB tạm, hậu tố `.invoices`.
+5. **UC09 / UC08.** Thu ngân đăng ký hội viên rồi tìm theo tên hoặc điện thoại. Quản lý `quanly1` có thể cập nhật/khóa hồ sơ, không sửa số dư. Trong cùng trang, tạo KM số tiền hoặc phần trăm (1000 = 10%), ghi mốc UTC và mã sản phẩm nếu chỉ áp dụng cho một số mặt hàng. Kiểm tra tổng tiền của giỏ mới; sau đó ngừng KM.
+6. **UC10.** Thu ngân mở Trả hàng, chọn giao dịch, dòng gốc, ca tiếp nhận, số lượng và tình trạng. Quản lý duyệt hoặc từ chối. Với phiếu đã duyệt, chọn kết quả hoàn: thất bại/chưa rõ không tăng tồn. Đối soát đúng mã cũ khi chưa rõ. Chỉ hàng bán lại được mới tăng kho khi hoàn thành công.
+7. **UC06 / FR15.** Thu ngân hoàn tất hoặc hủy các giỏ còn lại, xử lý phiếu trả, mở Ca bán hàng. Nhập tiền thực đếm và lý do nếu lệch. Quản lý duyệt hoặc yêu cầu đếm lại. Sau khi đóng ca, gửi tổng hợp kế toán, xem trạng thái rồi gửi lại: chỉ một tệp nhận theo cửa hàng và ca, cạnh DB trong `.accounting`.
+8. **UC11 / UC12 / UC13.** Quản lý tạo sản phẩm với mã vạch chưa dùng; ngừng bán thay vì xóa. Trong Nhận hàng, nhập số lượng cho các mặt hàng trên cùng phiếu, bỏ trống hàng không nhập. Tạo phiếu kiểm bằng cách chọn hàng; nhập thêm hàng sau khi chốt mốc rồi điền số thực đếm, lý do nếu lệch. Xác nhận và xem tồn thực tế/khả dụng.
+9. **UC14.** Quản lý mở Doanh thu, chọn ngày Việt Nam, lọc cửa hàng/phương thức, tải CSV. Thanh toán thành công là số dương; hoàn thành công là số âm theo ngày hoàn, không phải ngày bán gốc.
+10. **UC15.** Đăng nhập `admin`, chọn cửa hàng, thêm/sửa cửa hàng và máy POS. Không thể ngừng quầy/cửa hàng còn ca mở hoặc chờ duyệt. Đăng nhập `thungan2` để so sánh phạm vi CH-002.
+
+Demo tiền mặt không gọi Internet; không ngắt kết nối giữa trình duyệt và máy chủ POS. Hai máy dùng DB độc lập chưa có hạn mức tồn/hàng đợi đồng bộ; không dùng bài demo để kết luận đã chống vượt tồn toàn chuỗi khi mất mạng.

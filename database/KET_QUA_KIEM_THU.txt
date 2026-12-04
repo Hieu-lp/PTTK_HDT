@@ -1,0 +1,29 @@
+test_a_stock_movement_cannot_have_two_sources (test_database.PosDatabaseTests.test_a_stock_movement_cannot_have_two_sources) ... ok
+test_cannot_return_more_than_sold (test_database.PosDatabaseTests.test_cannot_return_more_than_sold) ... ok
+test_cannot_sell_over_stock (test_database.PosDatabaseTests.test_cannot_sell_over_stock) ... ok
+test_demo_password_is_identity_v3_format (test_database.PosDatabaseTests.test_demo_password_is_identity_v3_format) ... ok
+test_demo_stocks_created_via_stock_movement (test_database.PosDatabaseTests.test_demo_stocks_created_via_stock_movement) ... ok
+test_double_successful_payment_rejected (test_database.PosDatabaseTests.test_double_successful_payment_rejected) ... ok
+test_hold_points_cannot_exceed_available_balance (test_database.PosDatabaseTests.test_hold_points_cannot_exceed_available_balance) ... ok
+test_integer_money_and_new_fields (test_database.PosDatabaseTests.test_integer_money_and_new_fields) ... ok
+test_inventory_history_is_append_only (test_database.PosDatabaseTests.test_inventory_history_is_append_only) ... ok
+test_invoice_requires_paid_and_unique_per_sale (test_database.PosDatabaseTests.test_invoice_requires_paid_and_unique_per_sale) ... ok
+test_member_points_hold_redeem_earn_once (test_database.PosDatabaseTests.test_member_points_hold_redeem_earn_once) ... ok
+test_not_paid_cannot_deduct_stock (test_database.PosDatabaseTests.test_not_paid_cannot_deduct_stock) ... ok
+test_pending_payment_prevents_second_attempt (test_database.PosDatabaseTests.test_pending_payment_prevents_second_attempt) ... ok
+test_return_and_refund_then_restock (test_database.PosDatabaseTests.test_return_and_refund_then_restock) ... ok
+test_revenue_view_paid_less_refund (test_database.PosDatabaseTests.test_revenue_view_paid_less_refund) ... ok
+test_schema_count_and_fk_integrity (test_database.PosDatabaseTests.test_schema_count_and_fk_integrity) ... ok
+test_second_sale_cannot_reserve_last_stock (test_database.PosDatabaseTests.test_second_sale_cannot_reserve_last_stock) ... ok
+test_shift_approval_and_store_not_disabled_while_shift_open (test_database.PosDatabaseTests.test_shift_approval_and_store_not_disabled_while_shift_open) ... ok
+test_single_stock_movement_per_source (test_database.PosDatabaseTests.test_single_stock_movement_per_source) ... ok
+test_sold_payment_updates_stock_and_history (test_database.PosDatabaseTests.test_sold_payment_updates_stock_and_history) ... ok
+test_stock_receipt_must_have_movements_before_finalizing (test_database.PosDatabaseTests.test_stock_receipt_must_have_movements_before_finalizing) ... ok
+test_stock_source_product_store_must_match (test_database.PosDatabaseTests.test_stock_source_product_store_must_match) ... ok
+test_stocktake_has_single_adjustment (test_database.PosDatabaseTests.test_stocktake_has_single_adjustment) ... ok
+test_two_writers_must_serialize (test_database.PosDatabaseTests.test_two_writers_must_serialize) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.190s
+
+OK

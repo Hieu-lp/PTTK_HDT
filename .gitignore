@@ -1,0 +1,10 @@
+data/
+.tools/
+**/bin/
+**/obj/
+**/__pycache__/
+_reference/
+*.db
+*.db-*
+TestResults/
+
